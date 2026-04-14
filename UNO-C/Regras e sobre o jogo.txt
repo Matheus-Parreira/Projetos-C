@@ -1,0 +1,83 @@
+Bem-vindo ao UNO-C!
+Essa versão do popular jogo de cartas proporciona partidas divertidas e emocionantes entre quatro jogadores, sendo
+você (o Usuário), e três "robôs" (cujas ações são controladas pelo próprio código).
+O objetivo é o mesmo de sempre: ser o primeiro a se livrar de todas as cartas em sua "mão"!
+
+Mas antes disso, e bom dar uma conferida nas regras, e também em como o jogo funciona de forma geral:
+
+------<O BARALHO>------
+
+Como no jogo real, o baralho do UNO-C possui um total de 108 cartas, nas cores tradicionais (Amarelo, Azul, Verde e
+Vermelho), além da cor Especial para as cartas coringa (Coringa e +4), divididas da seguinte forma:
+- Para cada cor:
+	- 1 conjunto de cartas de 0 a 9;
+	- 1 conjunto de cartas de 1 a 9;
+	- 2 cartas Pular;
+	- 2 cartas +2;
+	- 2 cartas Inverter.
+- 4 cartas Coringa;
+- 4 cartas +4.
+
+------<ANTES DA PARTIDA>------
+
+Ao selecionar a opção de iniciar uma partida, as cartas serão carregadas e "embaralhadas" de forma aleatória, sendo
+então distribuídas entre os jogadores; cada um recebera sete cartas, e as que restaram formarão o Monte, do qual a
+carta em seu "topo" será tirada e colocada no Descarte para dar inicio a partida.
+
+------<PARTIDA>------
+
+Ao chegar sua vez, o jogador devera jogar uma carta de sua mão, conforme a ultima carta jogada (também chamada de
+Carta Atual); isso e feito através de uma função que a percorre procurando por cartas que ele pode jogar, as passando
+para um vetor separado (chamado de Cartas Disponíveis) a medida em que as encontra - vetor esse de onde o jogador
+escolhera a carta que ira para o topo do Descarte.
+
+Para que uma carta possa ser jogada, ela precisa "combinar" com a Carta Atual - ou seja, ter a mesma cor ou
+valor/símbolo em relação a ela - ou então ser uma carta de cor Especial, sob certas condições (mais detalhes na seção
+OBSERVACOES ADICIONAIS).
+
+Se o jogador puder jogar naquela rodada, a carta escolhida sairá de sua mão e ira para o topo do Descarte, passando a
+ser a nova Carta Atual; para os demais jogadores, a carta em questão e selecionada aleatoriamente dentre as cartas no
+vetor Cartas Disponíveis, enquanto o Usuário escolhe qual delas ira jogar.
+
+Porem, caso não consiga jogar nenhuma carta, o jogador terá que pegar a que estiver no topo do Monte, que será então
+analisada: se combinar com a Carta Atual ou for uma carta de cor Especial, ela será jogada automaticamente logo em
+seguida; do contrario, permanecera na mão do jogador, ate ser jogada em outra rodada.
+
+------<CARTAS DE ACAO>------
+
+Se a carta jogada por sua vez for uma carta de ação, suas funções e regras correspondentes serão aplicadas, conforme
+especificado abaixo:
+
+Pular: O próximo jogador fica sem jogar na rodada.
+
++2: O próximo jogador fica sem jogar na rodada, tendo que pegar duas cartas do Monte.
+
+Inverter: O sentido da sequencia de jogo e invertido, com o próximo jogador agora sendo aquele que estava antes de
+quem a jogou na sequencia original.
+
+Coringa: Aquele que a jogou escolhe a cor que a próxima carta devera ter.
+
++4: Aquele que a jogou escolhe a cor que a próxima carta devera ter, e o próximo jogador fica sem jogar na rodada,
+tendo que pegar quatro cartas do Monte.
+
+------<OBSERVACOES ADICIONAIS>------
+
+- Ao iniciar a partida, a carta no topo do Monte só ira para o Descarte se ela for uma carta de tipo Comum (valor
+numérico de 0 a 9); se a carta em questão for uma carta de ação (Pular, Inverter, Coringa, +2 ou +4), o Monte será
+embaralhado novamente, ate que essa condição seja satisfeita.
+
+- Caso o Usuário possa jogar apenas uma única carta na rodada, ela será jogada automaticamente (afinal de contas, não
+e como se você pudesse escolher qual você ira jogar nesse caso...).
+
+- A carta +4 só pode ser jogada caso o jogador não tenha nenhuma outra carta que possa jogar naquela rodada.
+
+- Ao jogar uma carta Coringa ou +4, o jogador só poderá escolher para a próxima carta cores que ele tenha nas cartas
+em sua mão naquela rodada; se o jogador não tiver nenhuma das quatro cores, ele poderá escolher entre qualquer uma
+delas, e se o Usuário tiver apenas uma única cor, ela será selecionada automaticamente.
+
+- Se restarem poucas cartas no Monte em dado momento da partida, as cartas no Descarte serão passadas para ele, que
+será então re-embaralhado.
+
+------------------------------------
+Bem... E isso.
+Espero que se divirta bastante jogando o UNO-C!
